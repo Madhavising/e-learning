@@ -33,6 +33,7 @@ import TopicPage from "./components/interviewPrep/TopicPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
 
+
 // Auth page layout
 const AuthPage = ({ children }) => (
   <div className="flex justify-center px-4 py-16">
