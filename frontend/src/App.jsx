@@ -32,6 +32,9 @@ import CourseDetails from "./components/courses/CourseDetails";
 import TopicPage from "./components/interviewPrep/TopicPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
+import AdminCourses from "./components/admin/AdminCourses";
+import CourseDetail from "./pages/CourseDetail";
+import MyCourses from "./pages/MyCourses";
 
 
 // Auth page layout
@@ -63,6 +66,7 @@ function AppLayout() {
           {/* Public pages */}
           <Route path="/" element={<Home />} />
           <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/:slug" element={<CourseDetail />} />
           <Route path="/courses/first-aid" element={<FirstAid />} />
           <Route path="/courses/door-supervisor" element={<DoorSupervisor />} />
           <Route path="/courses/security-guard" element={<SecurityGuard />} />
@@ -95,6 +99,14 @@ function AppLayout() {
               </ProtectedRoute>
             }
           />
+          <Route
+  path="/dashboard/courses"
+  element={
+    <ProtectedRoute role="student">
+      <MyCourses />
+    </ProtectedRoute>
+  }
+/>
 
           {/* Admin Dashboard */}
           <Route
@@ -105,6 +117,14 @@ function AppLayout() {
               </ProtectedRoute>
             }
           />
+          <Route
+  path="/admin/courses"
+  element={
+    <ProtectedRoute role="admin">
+      <AdminCourses />
+    </ProtectedRoute>
+  }
+/>
         </Routes>
       </div>
 

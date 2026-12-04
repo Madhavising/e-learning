@@ -59,9 +59,14 @@ const StudentDashboard = () => {
           <h1 className="text-3xl font-bold">My Dashboard</h1>
           <p className="text-gray-400">Track your learning progress</p>
         </div>
-        <Link to="/courses" className="px-4 py-2 rounded-lg bg-green-500 hover:bg-green-600 font-semibold">
-          Browse Courses
-        </Link>
+       <div className="flex gap-3">
+  <Link to="/dashboard/courses" className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800">
+    My Courses
+  </Link>
+  <Link to="/courses" className="px-4 py-2 rounded-lg bg-green-500 hover:bg-green-600 font-semibold">
+    Browse Courses
+  </Link>
+</div>
       </div>
 
       {/* Stats */}

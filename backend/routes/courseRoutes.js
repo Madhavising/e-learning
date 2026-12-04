@@ -2,8 +2,9 @@ const express = require('express');
 const {
   createCourse,
   getCourses,
-  getCourseById,
+  getPublicCourses,
   getCourseBySlug,
+  getCourseById,
   updateCourse,
   deleteCourse,
   getCourseStudents,
@@ -14,13 +15,14 @@ const { protect, authorize } = require('../middleware/auth');
 
 const router = express.Router();
 
-// Public: course details by slug (used by the static course pages)
+// Public routes (no login needed)
+router.get('/public', getPublicCourses);
 router.get('/slug/:slug', getCourseBySlug);
 
-// Every course route requires login
+// Every route below requires login
 router.use(protect);
 
-// Student: their own enrollments (placed before /:id so it isn't treated as an ID)
+// Student: their own enrollments (before /:id)
 router.get('/my/enrollments', authorize('student'), getMyEnrollments);
 
 // Shared list and details
@@ -35,7 +37,5 @@ router.get('/:id/students', authorize('admin'), getCourseStudents);
 
 // Student only
 router.post('/:id/enroll', authorize('student'), enrollInCourse);
-
-
 
 module.exports = router;

@@ -4,6 +4,7 @@ import ThreeSteps from "../components/courses/ThreeSteps";
 import PopularLinks from "../components/courses/PopularLinks";
 import HiringTraining from "../components/courses/HiringTraining";
 import CoursesHero from "../components/courses/CoursesHero";
+import CourseCatalog from "../components/courses/CourseCatalog";
 
 const Courses = () => {
   const scrollRef = useRef(null);
@@ -20,8 +21,11 @@ const Courses = () => {
         <CoursesHero handleSelectChange={handleSelectChange} />
       </div>
       <div>
-        <CoursesSection scrollRef={scrollRef}/>
+        <CourseCatalog scrollRef={scrollRef} />
       </div>
+      {/* <div>
+        <CoursesSection scrollRef={scrollRef}/>
+      </div> */}
       <div>
         <ThreeSteps />
       </div>

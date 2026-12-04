@@ -1,19 +1,23 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { baseUrl } from "../../api";
+import { baseUrl, authHeaders } from "../../api";
 import { useAuth } from "../../context/AuthContext";
 
-const EnrollButton = ({ courseId, className = "" }) => {
+const EnrollButton = ({ courseId, className = "", alreadyEnrolled = false }) => {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [enrolling, setEnrolling] = useState(false);
-  const [enrolled, setEnrolled] = useState(false);
+  const [enrolled, setEnrolled] = useState(alreadyEnrolled);
   const [message, setMessage] = useState("");
+
+  // Keep in sync when the enrollment status finishes loading
+  useEffect(() => {
+    setEnrolled(alreadyEnrolled);
+  }, [alreadyEnrolled]);
 
   const handleEnroll = async () => {
     setMessage("");
 
-    // Not logged in: send them to the login page
     if (!user) {
       navigate("/login");
       return;
@@ -28,7 +32,7 @@ const EnrollButton = ({ courseId, className = "" }) => {
     try {
       const res = await fetch(`${baseUrl}/api/courses/${courseId}/enroll`, {
         method: "POST",
-        headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+        headers: authHeaders(),
       });
       const json = await res.json();
 
@@ -40,7 +44,7 @@ const EnrollButton = ({ courseId, className = "" }) => {
       if (!res.ok) throw new Error(json.message || "Enrollment failed");
 
       setEnrolled(true);
-      setMessage("Enrolled successfully! Check My Courses on your dashboard.");
+      setMessage("Enrolled successfully! Find this course under My Courses on your dashboard.");
     } catch (err) {
       setMessage(err.message || "Could not connect to server");
     } finally {
@@ -55,9 +59,9 @@ const EnrollButton = ({ courseId, className = "" }) => {
         disabled={!courseId || enrolling || enrolled}
         className={className}
       >
-        {enrolled ? "Enrolled" : enrolling ? "Enrolling..." : "Enroll now"}
+        {enrolled ? "Enrolled ✓" : enrolling ? "Enrolling..." : "Enroll now"}
       </button>
-      {message && <p className="mt-3 text-sm text-gray-700">{message}</p>}
+      {message && <p className="mt-3 text-sm text-gray-300">{message}</p>}
     </div>
   );
 };

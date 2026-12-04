@@ -5,6 +5,7 @@ import ImageSlider from "../components/home/ImageSlider";
 import Testimonial from "../components/home/Testimonial";
 import CoursesSection from "../components/courses/CoursesSection";
 import Features from "../components/home/Features";
+import CourseCatalog from "../components/courses/CourseCatalog";
 
 const Home = () => {
   return (
@@ -12,6 +13,8 @@ const Home = () => {
       <div className=" ">
         <HeroSection />
       </div>
+
+      <CourseCatalog />
 
       <div className="container mx-auto ">
         {/* <section className="py-8">

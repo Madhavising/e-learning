@@ -37,8 +37,11 @@ const getAdminDashboard = asyncHandler(async (req, res) => {
 
 // GET /api/dashboard/student
 const getStudentDashboard = asyncHandler(async (req, res) => {
-  const enrollments = await Enrollment.find({ student: req.user._id })
-    .populate('course', 'title thumbnail');
+  const enrollments = (
+    await Enrollment.find({ student: req.user._id })
+      .populate('course', 'title slug description thumbnail duration price status')
+      .sort({ enrolledAt: -1 })
+  ).filter((e) => e.course); // skip enrollments whose course was deleted
 
   // Progress per course = tests attempted / total active tests in that course
   const progress = await Promise.all(
@@ -49,6 +52,7 @@ const getStudentDashboard = asyncHandler(async (req, res) => {
         course: e.course._id,
       });
       return {
+        enrolledAt: e.enrolledAt,
         course: e.course,
         totalTests,
         attempted,
