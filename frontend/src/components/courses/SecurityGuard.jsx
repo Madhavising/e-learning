@@ -8,6 +8,8 @@ import CourseDetails from "./CourseDetails";
 import ThreeSteps from "./ThreeSteps";
 import HiringTraining from "./HiringTraining";
 import CourseCard from "./CourseCard";
+import EnrollButton from "./EnrollButton";
+import useCourse from "../../hooks/useCourse";
 
 const SecurityGuard = () => {
   const navigate = useNavigate();

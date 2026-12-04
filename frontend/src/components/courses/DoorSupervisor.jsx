@@ -10,6 +10,8 @@ import HiringTrainingSolutions from "./HiringTrainingSolutions";
 import { useNavigate } from "react-router-dom";
 import CourseDetails from "./CourseDetails";
 import CourseCard from "./CourseCard";
+import EnrollButton from "./EnrollButton";
+import useCourse from "../../hooks/useCourse";
 
 // import CourseCard from "./CourseCard";
 

@@ -8,8 +8,13 @@ import PopularLinks from "./PopularLinks";
 import HiringTraining from "./HiringTraining";
 import HiringTrainingSolutions from "./HiringTrainingSolutions";
 import CourseCard from "./CourseCard";
+import EnrollButton from "./EnrollButton";
+import useCourse from "../../hooks/useCourse";
 
 const FirstAid = () => {
+
+  const { course, error } = useCourse("first-aid");
+
   return (
     <>
       <section className="flex flex-col md:flex-row items-center justify-between bg-gray-50  px-6 md:px-24 py-16 lg:py-24 relative">
@@ -25,9 +30,17 @@ const FirstAid = () => {
             Gain life-saving skills and create a safer work environment. <br />
             Our training equips individuals with essential first-aid knowledge.
           </p>
-          <button className="px-8 lg:px-10 py-4 lg:py-6 bg-green-600 text-white text-lg lg:text-2xl font-semibold rounded-lg shadow-md hover:bg-green-700 transition">
-            Book a course
-          </button>
+       {course && (
+  <p className="text-lg md:text-xl text-gray-800 font-semibold">
+    {course.duration} · from £{Number(course.price).toFixed(2)} incl. VAT
+  </p>
+)}
+{error && <p className="text-red-600 text-sm">{error}</p>}
+
+<EnrollButton
+  courseId={course?._id}
+  className="px-8 lg:px-10 py-4 lg:py-6 bg-green-600 text-white text-lg lg:text-2xl font-semibold rounded-lg shadow-md hover:bg-green-700 transition disabled:opacity-60 disabled:cursor-not-allowed"
+/>
 
           {/* Reviews Section */}
           <div className="flex flex-col sm:flex-row items-center gap-8 mt-6">

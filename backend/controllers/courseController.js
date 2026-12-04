@@ -8,13 +8,16 @@ const { isValidId, requireFields } = require('../utils/validators');
 const createCourse = asyncHandler(async (req, res) => {
   requireFields(req.body, ['title', 'description']);
 
-  const course = await Course.create({
-    title: req.body.title,
-    description: req.body.description,
-    thumbnail: req.body.thumbnail || '',
-    status: req.body.status || 'active',
-    createdBy: req.user._id,
-  });
+ const course = await Course.create({
+  title: req.body.title,
+  slug: req.body.slug,
+  description: req.body.description,
+  thumbnail: req.body.thumbnail || '',
+  price: req.body.price || 0,
+  duration: req.body.duration || '',
+  status: req.body.status || 'active',
+  createdBy: req.user._id,
+});
 
   res.status(201).json({ success: true, data: course });
 });
@@ -47,7 +50,7 @@ const getCourseById = asyncHandler(async (req, res) => {
 const updateCourse = asyncHandler(async (req, res) => {
   if (!isValidId(req.params.id)) throw new AppError('Invalid course ID', 400);
 
-  const allowed = ['title', 'description', 'thumbnail', 'status'];
+const allowed = ['title', 'slug', 'description', 'thumbnail', 'price', 'duration', 'status'];
   const updates = {};
   allowed.forEach((field) => {
     if (req.body[field] !== undefined) updates[field] = req.body[field];
@@ -116,10 +119,24 @@ const getMyEnrollments = asyncHandler(async (req, res) => {
   res.json({ success: true, count: enrollments.length, data: enrollments });
 });
 
+
+// GET /api/courses/slug/:slug (public)
+const getCourseBySlug = asyncHandler(async (req, res) => {
+  const course = await Course.findOne({ slug: req.params.slug.toLowerCase() });
+
+  // Only active courses are visible to the public
+  if (!course || course.status !== 'active') {
+    throw new AppError('Course not found', 404);
+  }
+
+  res.json({ success: true, data: course });
+});
+
 module.exports = {
   createCourse,
   getCourses,
   getCourseById,
+  getCourseBySlug,
   updateCourse,
   deleteCourse,
   getCourseStudents,

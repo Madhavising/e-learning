@@ -1,5 +1,11 @@
 import { useState } from "react";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  useLocation,
+} from "react-router-dom";
+
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -27,68 +33,102 @@ import TopicPage from "./components/interviewPrep/TopicPage";
 import AdminDashboard from "./pages/AdminDashboard";
 import StudentDashboard from "./pages/StudentDashboard";
 
-// Centers the login and register pages when opened as full pages
+// Auth page layout
 const AuthPage = ({ children }) => (
   <div className="flex justify-center px-4 py-16">
     <div className="w-full max-w-md">{children}</div>
   </div>
 );
 
-function App() {
+// Main application layout (must be inside Router)
+function AppLayout() {
   const [showAuth, setShowAuth] = useState(false);
-const isAdminArea = location.pathname.startsWith("/admin");
+  const location = useLocation();
 
+  const isAdminArea = location.pathname.startsWith("/admin");
+  const isDashboardArea = location.pathname.startsWith("/dashboard");
+
+  const hideGlobalComponents = isAdminArea || isDashboardArea;
+
+  return (
+    <>
+        <Navbar onLoginClick={() => setShowAuth(true)} />
+  
+
+      <ScrollToTop />
+
+      <div className= "pt-16">
+        <Routes>
+          {/* Public pages */}
+          <Route path="/" element={<Home />} />
+          <Route path="/courses" element={<Courses />} />
+          <Route path="/courses/first-aid" element={<FirstAid />} />
+          <Route path="/courses/door-supervisor" element={<DoorSupervisor />} />
+          <Route path="/courses/security-guard" element={<SecurityGuard />} />
+          <Route path="/courses/courseDetails" element={<CourseDetails />} />
+
+          <Route path="/interview-preparation" element={<InterviewPrep />} />
+          <Route path="/interview-preparation/:topicId" element={<TopicPage />} />
+          <Route path="/ai-interview-prep" element={<AIInterviewPrep />} />
+
+          <Route path="/resources" element={<Resources />} />
+          <Route path="/blog" element={<Blog />} />
+          <Route path="/contact" element={<Contact />} />
+
+          {/* Auth pages */}
+          <Route
+            path="/login"
+            element={<AuthPage><Login /></AuthPage>}
+          />
+          <Route
+            path="/register"
+            element={<AuthPage><Register /></AuthPage>}
+          />
+
+          {/* Student Dashboard */}
+          <Route
+            path="/dashboard"
+            element={
+              <ProtectedRoute role="student">
+                <StudentDashboard />
+              </ProtectedRoute>
+            }
+          />
+
+          {/* Admin Dashboard */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminDashboard />
+              </ProtectedRoute>
+            }
+          />
+        </Routes>
+      </div>
+
+      {/* Show only on public pages */}
+      {!hideGlobalComponents && (
+        <>
+          <StudyNex />
+          <Footer />
+          <LoginModal
+            isOpen={showAuth}
+            onClose={() => setShowAuth(false)}
+          />
+        </>
+      )}
+
+    </>
+  );
+}
+
+function App() {
   return (
     <AuthProvider>
       <div className="bg-black text-white min-h-screen font-['satoshi']">
         <Router>
-          <Navbar onLoginClick={() => setShowAuth(true)} />
-          <ScrollToTop />
-
-          <div className="pt-16">
-            <Routes>
-              {/* Public pages */}
-              <Route path="/" element={<Home />} />
-              <Route path="/courses" element={<Courses />} />
-              <Route path="/courses/first-aid" element={<FirstAid />} />
-              <Route path="/courses/door-supervisor" element={<DoorSupervisor />} />
-              <Route path="/courses/security-guard" element={<SecurityGuard />} />
-              {/* <Route path="/courses/checkout" element={<CheckoutForm />} /> */}
-              <Route path="/courses/courseDetails" element={<CourseDetails />} />
-              <Route path="/interview-preparation" element={<InterviewPrep />} />
-              <Route path="/interview-preparation/:topicId" element={<TopicPage />} />
-              <Route path="/ai-interview-prep" element={<AIInterviewPrep />} />
-              <Route path="/resources" element={<Resources />} />
-              <Route path="/blog" element={<Blog />} />
-              <Route path="/contact" element={<Contact />} />
-
-              {/* Auth pages (also reachable without the modal) */}
-              <Route path="/login" element={<AuthPage><Login /></AuthPage>} />
-              <Route path="/register" element={<AuthPage><Register /></AuthPage>} />
-
-              {/* Protected pages. Placeholders until Parts 2 and 3 */}
-           <Route
-  path="/dashboard"
-  element={
-    <ProtectedRoute role="student">
-      <StudentDashboard />
-    </ProtectedRoute>
-  }
-/>
-<Route
-  path="/admin"
-  element={
-    <ProtectedRoute role="admin">
-      <AdminDashboard />
-    </ProtectedRoute>
-  }
-/>
-            </Routes>
-          </div>
-
-        {!isAdminArea && (  <StudyNex /> )}
-          <LoginModal isOpen={showAuth} onClose={() => setShowAuth(false)} />
-        {!isAdminArea && (  <Footer /> )}
+          <AppLayout />
         </Router>
       </div>
     </AuthProvider>

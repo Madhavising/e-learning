@@ -3,6 +3,7 @@ const {
   createCourse,
   getCourses,
   getCourseById,
+  getCourseBySlug,
   updateCourse,
   deleteCourse,
   getCourseStudents,
@@ -12,6 +13,9 @@ const {
 const { protect, authorize } = require('../middleware/auth');
 
 const router = express.Router();
+
+// Public: course details by slug (used by the static course pages)
+router.get('/slug/:slug', getCourseBySlug);
 
 // Every course route requires login
 router.use(protect);
@@ -31,5 +35,7 @@ router.get('/:id/students', authorize('admin'), getCourseStudents);
 
 // Student only
 router.post('/:id/enroll', authorize('student'), enrollInCourse);
+
+
 
 module.exports = router;
