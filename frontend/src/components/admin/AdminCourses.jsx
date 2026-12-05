@@ -180,6 +180,12 @@ const AdminCourses = () => {
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
+           <Link
+  to={`/admin/courses/${course._id}/lessons`}
+  className="px-3 py-1 rounded-lg border border-gray-600 hover:bg-gray-800 text-sm"
+>
+  Lessons
+</Link>
                       <button
                         onClick={() => deleteCourse(course)}
                         className="p-2 rounded-lg hover:bg-red-900/40 text-red-400"

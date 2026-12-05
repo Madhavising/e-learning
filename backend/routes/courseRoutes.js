@@ -10,6 +10,7 @@ const {
   getCourseStudents,
   enrollInCourse,
   getMyEnrollments,
+  getCourseLearning,
 } = require('../controllers/courseController');
 const { protect, authorize } = require('../middleware/auth');
 
@@ -35,7 +36,9 @@ router.put('/:id', authorize('admin'), updateCourse);
 router.delete('/:id', authorize('admin'), deleteCourse);
 router.get('/:id/students', authorize('admin'), getCourseStudents);
 
+
 // Student only
 router.post('/:id/enroll', authorize('student'), enrollInCourse);
+router.get('/:id/learn', authorize('student'), getCourseLearning);
 
 module.exports = router;

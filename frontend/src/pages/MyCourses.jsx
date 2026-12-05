@@ -10,9 +10,7 @@ const MyCourses = () => {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch(`${baseUrl}/api/dashboard/student`, {
-          headers: authHeaders(),
-        });
+        const res = await fetch(`${baseUrl}/api/dashboard/student`, { headers: authHeaders() });
         const json = await res.json();
         if (!res.ok) throw new Error(json.message || "Failed to load your courses");
         setItems(json.data.progress);
@@ -25,15 +23,11 @@ const MyCourses = () => {
     load();
   }, []);
 
-  if (loading) {
-    return <p className="text-center py-24 text-gray-400">Loading your courses...</p>;
-  }
+  if (loading) return <p className="text-center py-24 text-gray-400">Loading your courses...</p>;
 
   if (error) {
     return (
-      <div className="max-w-xl mx-auto mt-20 px-4 py-3 rounded-lg bg-red-900/40 text-red-300">
-        {error}
-      </div>
+      <div className="max-w-xl mx-auto mt-20 px-4 py-3 rounded-lg bg-red-900/40 text-red-300">{error}</div>
     );
   }
 
@@ -95,7 +89,7 @@ const MyCourses = () => {
                   <div>
                     <div className="flex justify-between text-sm mb-1">
                       <span className="text-gray-400">
-                        {item.attempted}/{item.totalTests} tests completed
+                        {item.completedLessons}/{item.totalLessons} lessons completed
                       </span>
                       <span className="font-semibold text-green-400">{item.progressPercent}%</span>
                     </div>
@@ -110,10 +104,10 @@ const MyCourses = () => {
                   <div className="mt-auto pt-2">
                     {available ? (
                       <Link
-                        to={`/courses/${course.slug}`}
+                        to={`/dashboard/courses/${course._id}`}
                         className="inline-block px-5 py-2 rounded-lg bg-green-500 hover:bg-green-600 font-semibold text-sm"
                       >
-                        View course
+                        {item.completedLessons > 0 ? "Continue Learning" : "Start Learning"}
                       </Link>
                     ) : (
                       <p className="text-sm text-gray-500">

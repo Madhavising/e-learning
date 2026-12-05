@@ -39,6 +39,8 @@ import AdminTests from "./pages/admin/AdminTests";
 import StudentTests from "./pages/StudentTests";
 import TakeTest from "./pages/TakeTest";
 import TestReview from "./pages/TestReview";
+import AdminLessons from "./components/admin/AdminLessons";
+import CourseLearn from "./pages/CourseLearn";
 
 // Auth page layout
 const AuthPage = ({ children }) => (
@@ -168,6 +170,22 @@ function AppLayout() {
             element={
               <ProtectedRoute role="student">
                 <TestReview />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/courses/:id/lessons"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminLessons />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/courses/:id"
+            element={
+              <ProtectedRoute role="student">
+                <CourseLearn />
               </ProtectedRoute>
             }
           />
