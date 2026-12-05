@@ -35,7 +35,10 @@ import StudentDashboard from "./pages/StudentDashboard";
 import AdminCourses from "./components/admin/AdminCourses";
 import CourseDetail from "./pages/CourseDetail";
 import MyCourses from "./pages/MyCourses";
-
+import AdminTests from "./pages/admin/AdminTests";
+import StudentTests from "./pages/StudentTests";
+import TakeTest from "./pages/TakeTest";
+import TestReview from "./pages/TestReview";
 
 // Auth page layout
 const AuthPage = ({ children }) => (
@@ -56,12 +59,11 @@ function AppLayout() {
 
   return (
     <>
-        <Navbar onLoginClick={() => setShowAuth(true)} />
-  
+      <Navbar onLoginClick={() => setShowAuth(true)} />
 
       <ScrollToTop />
 
-      <div className= "pt-16">
+      <div className="pt-16">
         <Routes>
           {/* Public pages */}
           <Route path="/" element={<Home />} />
@@ -73,7 +75,10 @@ function AppLayout() {
           <Route path="/courses/courseDetails" element={<CourseDetails />} />
 
           <Route path="/interview-preparation" element={<InterviewPrep />} />
-          <Route path="/interview-preparation/:topicId" element={<TopicPage />} />
+          <Route
+            path="/interview-preparation/:topicId"
+            element={<TopicPage />}
+          />
           <Route path="/ai-interview-prep" element={<AIInterviewPrep />} />
 
           <Route path="/resources" element={<Resources />} />
@@ -83,11 +88,19 @@ function AppLayout() {
           {/* Auth pages */}
           <Route
             path="/login"
-            element={<AuthPage><Login /></AuthPage>}
+            element={
+              <AuthPage>
+                <Login />
+              </AuthPage>
+            }
           />
           <Route
             path="/register"
-            element={<AuthPage><Register /></AuthPage>}
+            element={
+              <AuthPage>
+                <Register />
+              </AuthPage>
+            }
           />
 
           {/* Student Dashboard */}
@@ -100,13 +113,13 @@ function AppLayout() {
             }
           />
           <Route
-  path="/dashboard/courses"
-  element={
-    <ProtectedRoute role="student">
-      <MyCourses />
-    </ProtectedRoute>
-  }
-/>
+            path="/dashboard/courses"
+            element={
+              <ProtectedRoute role="student">
+                <MyCourses />
+              </ProtectedRoute>
+            }
+          />
 
           {/* Admin Dashboard */}
           <Route
@@ -118,13 +131,46 @@ function AppLayout() {
             }
           />
           <Route
-  path="/admin/courses"
-  element={
-    <ProtectedRoute role="admin">
-      <AdminCourses />
-    </ProtectedRoute>
-  }
-/>
+            path="/admin/courses"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminCourses />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/tests"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminTests />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/tests"
+            element={
+              <ProtectedRoute role="student">
+                <StudentTests />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/tests/:id/take"
+            element={
+              <ProtectedRoute role="student">
+                <TakeTest />
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/dashboard/tests/review/:attemptId"
+            element={
+              <ProtectedRoute role="student">
+                <TestReview />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </div>
 
@@ -133,13 +179,9 @@ function AppLayout() {
         <>
           <StudyNex />
           <Footer />
-          <LoginModal
-            isOpen={showAuth}
-            onClose={() => setShowAuth(false)}
-          />
+          <LoginModal isOpen={showAuth} onClose={() => setShowAuth(false)} />
         </>
       )}
-
     </>
   );
 }

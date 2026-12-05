@@ -8,6 +8,7 @@ const {
   getTestForAttempt,
   submitTest,
   getMyHistory,
+  getAttemptReview,
 } = require('../controllers/testController');
 const { protect, authorize } = require('../middleware/auth');
 
@@ -18,6 +19,7 @@ router.use(protect);
 // Student fixed paths (before /:id)
 router.get('/available', authorize('student'), getAvailableTests);
 router.get('/my/history', authorize('student'), getMyHistory);
+router.get('/my/history/:attemptId', authorize('student'), getAttemptReview);
 
 // Admin
 router.post('/', authorize('admin'), createTest);

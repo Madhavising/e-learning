@@ -156,6 +156,7 @@ const submitTest = asyncHandler(async (req, res) => {
     success: true,
     message: 'Test submitted',
     data: {
+      attemptId: attempt._id,
       score: attempt.score,
       totalQuestions: attempt.totalQuestions,
       percentage: attempt.percentage,
@@ -174,6 +175,48 @@ const getMyHistory = asyncHandler(async (req, res) => {
   res.json({ success: true, count: attempts.length, data: attempts });
 });
 
+// GET /api/tests/my/history/:attemptId (student): review after submitting
+const getAttemptReview = asyncHandler(async (req, res) => {
+  if (!isValidId(req.params.attemptId)) throw new AppError('Invalid attempt ID', 400);
+
+  const attempt = await Attempt.findOne({
+    _id: req.params.attemptId,
+    student: req.user._id, // students can only review their own attempts
+  });
+  if (!attempt) throw new AppError('Attempt not found', 404);
+
+  // Correct answers are released here, only after submission
+  const test = await Test.findById(attempt.test)
+    .select('+questions.correctOptionIndex')
+    .populate('course', 'title');
+  if (!test) throw new AppError('This test no longer exists', 404);
+
+  const review = test.questions.map((q) => {
+    const given = attempt.answers.find((a) => a.questionId.toString() === q._id.toString());
+    return {
+      questionId: q._id,
+      questionText: q.questionText,
+      options: q.options,
+      selectedOptionIndex: given ? given.selectedOptionIndex : -1,
+      correctOptionIndex: q.correctOptionIndex,
+      isCorrect: given ? given.isCorrect : false,
+    };
+  });
+
+  res.json({
+    success: true,
+    data: {
+      testTitle: test.title,
+      courseTitle: test.course?.title,
+      score: attempt.score,
+      totalQuestions: attempt.totalQuestions,
+      percentage: attempt.percentage,
+      submittedAt: attempt.submittedAt,
+      questions: review,
+    },
+  });
+});
+
 module.exports = {
   createTest,
   getAllTests,
@@ -183,4 +226,5 @@ module.exports = {
   getTestForAttempt,
   submitTest,
   getMyHistory,
+  getAttemptReview,
 };

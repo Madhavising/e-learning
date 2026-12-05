@@ -12,7 +12,14 @@ const questionSchema = new mongoose.Schema({
   correctOptionIndex: {
     type: Number,
     required: true,
-    select: false,   // hidden from every normal query
+    select: false, // hidden from every normal query
+    validate: {
+      validator: function (value) {
+        // "this" is the question being validated, so this.options is available
+        return Array.isArray(this.options) && value >= 0 && value < this.options.length;
+      },
+      message: 'Correct answer must match one of the options',
+    },
   },
 });
 
@@ -34,15 +41,5 @@ const testSchema = new mongoose.Schema(
   },
   { timestamps: true }
 );
-
-// Make sure every correctOptionIndex points to a real option
-testSchema.pre('validate', function (next) {
-  for (const q of this.questions) {
-    if (q.correctOptionIndex < 0 || q.correctOptionIndex >= q.options.length) {
-      return next(new Error(`Correct answer index is invalid for: "${q.questionText}"`));
-    }
-  }
-  next();
-});
 
 module.exports = mongoose.model('Test', testSchema);
