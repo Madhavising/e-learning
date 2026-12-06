@@ -5,6 +5,8 @@ import { Plus, Pencil, Trash2, GripVertical, Eye, X, FileText } from "lucide-rea
 import { baseUrl, authHeaders } from "../../api";
 import LessonFormModal from "../../components/admin/LessonFormModal";
 
+
+
 const request = async (path, { method = "GET", body } = {}) => {
   const res = await fetch(`${baseUrl}${path}`, {
     method,
@@ -113,6 +115,12 @@ const AdminLessons = () => {
         <div className="flex gap-3">
           <Link to="/admin/courses" className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800">
             ← Courses
+          </Link>
+                    <Link
+            to={`/admin/tests?course=${courseId}`}
+            className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800"
+          >
+            Course tests
           </Link>
           <button
             onClick={openCreate}

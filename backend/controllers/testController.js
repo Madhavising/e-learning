@@ -4,7 +4,7 @@ const Attempt = require('../models/Attempt');
 const AppError = require('../utils/AppError');
 const asyncHandler = require('../utils/asyncHandler');
 const { isValidId, requireFields } = require('../utils/validators');
-
+const { courseProgress } = require('../utils/progress');
 // ---------- ADMIN ----------
 
 // POST /api/tests (admin)
@@ -90,7 +90,13 @@ const getTestForAttempt = asyncHandler(async (req, res) => {
     .populate('course', 'title');
 
   if (!test || !test.isActive) throw new AppError('Test not found', 404);
-
+  const progress = await courseProgress(req.user._id, test.course._id);
+  if (!progress.allCompleted) {
+    throw new AppError(
+      `Complete all lessons before taking this test (${progress.completed}/${progress.total} done)`,
+      403
+    );
+  }
   // Only enrolled students can attend
   const enrolled = await Enrollment.findOne({
     student: req.user._id,
@@ -118,8 +124,15 @@ const submitTest = asyncHandler(async (req, res) => {
     student: req.user._id,
     course: test.course,
   });
+  
   if (!enrolled) throw new AppError('You must be enrolled in this course to submit', 403);
-
+  const progress = await courseProgress(req.user._id, test.course);
+  if (!progress.allCompleted) {
+    throw new AppError(
+      `Complete all lessons before submitting this test (${progress.completed}/${progress.total} done)`,
+      403
+    );
+  }
   const alreadyDone = await Attempt.findOne({ student: req.user._id, test: test._id });
   if (alreadyDone) throw new AppError('You have already submitted this test', 409);
 

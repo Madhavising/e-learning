@@ -1,15 +1,6 @@
 import React, { useEffect, useState } from "react";
-import {
-  motion,
-  useMotionValue,
-  useMotionTemplate,
-} from "framer-motion";
-import {
-  BookOpen,
-  ShieldCheck,
-  BarChart,
-  GraduationCap,
-} from "lucide-react";
+import { motion, useMotionValue, useMotionTemplate } from "framer-motion";
+import { BookOpen, ShieldCheck, BarChart, GraduationCap } from "lucide-react";
 
 const categories = [
   { name: "Development", icon: <BookOpen size={20} /> },
@@ -43,7 +34,7 @@ const CoursesHero = ({ handleSelectChange }) => {
           if (stat.value >= 10000) return Math.floor(current / 1000) + "K";
           if (stat.value % 1 !== 0) return current.toFixed(1);
           return Math.floor(current);
-        })
+        }),
       );
 
       if (progress === 1) clearInterval(interval);
@@ -73,13 +64,9 @@ const CoursesHero = ({ handleSelectChange }) => {
       className="relative overflow-hidden bg-gray-950 text-white"
     >
       {/* Spotlight */}
-      <motion.div
-        className="absolute inset-0"
-        style={{ background }}
-      />
+      <motion.div className="absolute inset-0" style={{ background }} />
 
       <div className="relative max-w-7xl mx-auto px-6 py-28 grid lg:grid-cols-2 gap-20 items-center">
-
         {/* LEFT SIDE */}
         <div>
           <motion.h1
@@ -89,27 +76,26 @@ const CoursesHero = ({ handleSelectChange }) => {
             className="text-4xl lg:text-5xl font-extrabold leading-tight"
           >
             Future-Ready Skills for
-            <span className="block text-green-400 mt-3">
-              Real Careers
-            </span>
+            <span className="block text-green-400 mt-3">Real Careers</span>
           </motion.h1>
 
           <p className="mt-6 text-gray-400 text-lg max-w-xl">
-            StudyNex empowers learners with hands-on training,
-            real-world projects, and placement-focused programs.
+            StudyNex empowers learners with hands-on training, real-world
+            projects, and placement-focused programs.
           </p>
 
           {/* CTA */}
-          <div className="mt-10 flex gap-5">
+
+          {/* CTA */}
+          <div className="mt-10">
             <button
-              onClick={() => handleSelectChange("All Courses")}
-              className="px-8 py-3 bg-green-600 rounded-xl font-semibold hover:scale-105 transition-all"
+              onClick={handleSelectChange}
+              className="group inline-flex items-center gap-3 px-8 py-3.5 bg-green-500 rounded-xl font-semibold text-white hover:bg-green-600 hover:scale-105 transition-all duration-300 shadow-lg shadow-green-500/20"
             >
               Start Learning
-            </button>
-
-            <button className="px-8 py-3 border border-green-500 rounded-xl hover:bg-green-600 hover:text-white transition">
-              View Programs
+              <span className="group-hover:translate-x-1 transition-transform">
+                →
+              </span>
             </button>
           </div>
 
@@ -123,9 +109,7 @@ const CoursesHero = ({ handleSelectChange }) => {
                 onClick={() => handleSelectChange(cat.name)}
                 className="cursor-pointer bg-white/5 border border-white/10 p-4 rounded-xl flex items-center gap-3 hover:border-green-400 transition-all"
               >
-                <div className="text-green-400">
-                  {cat.icon}
-                </div>
+                <div className="text-green-400">{cat.icon}</div>
                 <span className="text-sm">{cat.name}</span>
               </motion.div>
             ))}
@@ -139,10 +123,7 @@ const CoursesHero = ({ handleSelectChange }) => {
           transition={{ delay: 0.3 }}
         >
           <div className="bg-white text-gray-900 rounded-2xl shadow-2xl p-10">
-
-            <h3 className="text-2xl font-bold">
-              Why Choose StudyNex?
-            </h3>
+            <h3 className="text-2xl font-bold">Why Choose StudyNex?</h3>
 
             <p className="text-gray-600 mt-2 text-sm">
               Structured career-oriented programs designed by industry experts.
@@ -171,16 +152,12 @@ const CoursesHero = ({ handleSelectChange }) => {
                     {counts[index]}
                     {stat.suffix}
                   </h4>
-                  <p className="text-xs text-gray-500">
-                    {stat.label}
-                  </p>
+                  <p className="text-xs text-gray-500">{stat.label}</p>
                 </div>
               ))}
             </div>
-
           </div>
         </motion.div>
-
       </div>
     </section>
   );

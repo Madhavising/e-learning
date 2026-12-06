@@ -5,6 +5,8 @@ import {
   Route,
   useLocation,
 } from "react-router-dom";
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 import { AuthProvider } from "./context/AuthContext";
 import Navbar from "./components/Navbar";
@@ -211,9 +213,17 @@ function App() {
         <Router>
           <AppLayout />
         </Router>
+
+        <ToastContainer
+          position="top-right"
+          theme="dark"
+          autoClose={3000}
+        />
       </div>
     </AuthProvider>
   );
 }
 
 export default App;
+
+

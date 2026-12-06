@@ -1,9 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { baseUrl, authHeaders } from "../api";
+import { toast } from "react-toastify";
 
 const formatTime = (totalSeconds) => {
-  const m = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+  const m = Math.floor(totalSeconds / 60)
+    .toString()
+    .padStart(2, "0");
   const s = (totalSeconds % 60).toString().padStart(2, "0");
   return `${m}:${s}`;
 };
@@ -28,9 +31,12 @@ const TakeTest = () => {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch(`${baseUrl}/api/tests/${id}/attempt`, { headers: authHeaders() });
+        const res = await fetch(`${baseUrl}/api/tests/${id}/attempt`, {
+          headers: authHeaders(),
+        });
         const json = await res.json();
-        if (!res.ok) throw new Error(json.message || "Could not open this test");
+        if (!res.ok)
+          throw new Error(json.message || "Could not open this test");
         setTest(json.data);
         setSecondsLeft(json.data.durationMinutes * 60);
       } catch (err) {
@@ -55,10 +61,12 @@ const TakeTest = () => {
     setSubmitError("");
 
     const payload = {
-      answers: Object.entries(answersRef.current).map(([questionId, selectedOptionIndex]) => ({
-        questionId,
-        selectedOptionIndex,
-      })),
+      answers: Object.entries(answersRef.current).map(
+        ([questionId, selectedOptionIndex]) => ({
+          questionId,
+          selectedOptionIndex,
+        }),
+      ),
     };
 
     try {
@@ -69,9 +77,13 @@ const TakeTest = () => {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Submission failed");
-      navigate(`/dashboard/tests/review/${json.data.attemptId}`, { replace: true });
+      toast.success("Test submitted successfully");
+      navigate(`/dashboard/tests/review/${json.data.attemptId}`, {
+        replace: true,
+      });
     } catch (err) {
       setSubmitError(err.message || "Could not connect to server");
+      toast.error(err.message || "Could not connect to server");
       submittingRef.current = false;
       setSubmitting(false);
     }
@@ -126,7 +138,9 @@ const TakeTest = () => {
       {/* Sticky header with timer */}
       <div className="sticky top-4 z-10 flex flex-wrap items-center justify-between gap-4 bg-gray-950/95 border border-gray-800 rounded-2xl p-5 backdrop-blur">
         <div>
-          <p className="text-xs uppercase tracking-wide text-green-400">{test.course?.title}</p>
+          <p className="text-xs uppercase tracking-wide text-green-400">
+            {test.course?.title}
+          </p>
           <h1 className="text-xl font-bold">{test.title}</h1>
           <p className="text-sm text-gray-400">
             {answeredCount}/{test.questions.length} answered
@@ -134,19 +148,26 @@ const TakeTest = () => {
         </div>
         <div className="text-right">
           <p className="text-sm text-gray-400">Time left</p>
-          <p className={`text-2xl font-mono font-bold ${lowTime ? "text-red-400" : "text-white"}`}>
+          <p
+            className={`text-2xl font-mono font-bold ${lowTime ? "text-red-400" : "text-white"}`}
+          >
             {secondsLeft !== null ? formatTime(secondsLeft) : "--:--"}
           </p>
         </div>
       </div>
 
       {submitError && (
-        <div className="px-4 py-3 rounded-lg bg-red-900/40 text-red-300">{submitError}</div>
+        <div className="px-4 py-3 rounded-lg bg-red-900/40 text-red-300">
+          {submitError}
+        </div>
       )}
 
       {/* Questions */}
       {test.questions.map((q, qi) => (
-        <div key={q._id} className="bg-gray-950 border border-gray-800 rounded-2xl p-6 space-y-4">
+        <div
+          key={q._id}
+          className="bg-gray-950 border border-gray-800 rounded-2xl p-6 space-y-4"
+        >
           <p className="font-semibold">
             <span className="text-gray-500 mr-2">{qi + 1}.</span>
             {q.questionText}

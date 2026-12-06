@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Plus, Pencil, Trash2 } from "lucide-react";
 import { baseUrl, authHeaders } from "../../api";
 import TestFormModal from "../../components/admin/TestFormModal";
+import { toast } from "react-toastify";
 
 const AdminTests = () => {
   const [tests, setTests] = useState([]);
@@ -10,6 +11,11 @@ const AdminTests = () => {
   const [error, setError] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
+    const [searchParams] = useSearchParams();
+  const courseFilter = searchParams.get("course") || "";
+  const visibleTests = courseFilter
+    ? tests.filter((t) => t.course?._id === courseFilter)
+    : tests;
 
   const loadTests = useCallback(async () => {
     try {
@@ -44,8 +50,7 @@ const AdminTests = () => {
     }
   };
 
-  const handleDelete = async (test) => {
-    if (!window.confirm(`Delete "${test.title}"? All student attempts for it will also be deleted.`)) return;
+    const handleDelete = async (test) => {
     try {
       const res = await fetch(`${baseUrl}/api/tests/${test._id}`, {
         method: "DELETE",
@@ -53,9 +58,10 @@ const AdminTests = () => {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Could not delete test");
+      toast.success("Test deleted");
       loadTests();
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     }
   };
 
@@ -115,7 +121,7 @@ const AdminTests = () => {
               </tr>
             </thead>
             <tbody>
-              {tests.map((t) => (
+                            {visibleTests.map((t) => (
                 <tr key={t._id} className="border-t border-gray-800">
                   <td className="p-4 font-semibold">{t.title}</td>
                   <td className="p-4 text-gray-300">{t.course?.title || "—"}</td>
@@ -159,6 +165,7 @@ const AdminTests = () => {
       {modalOpen && (
         <TestFormModal
           test={editing}
+          defaultCourseId={courseFilter}
           onClose={() => setModalOpen(false)}
           onSaved={() => {
             setModalOpen(false);

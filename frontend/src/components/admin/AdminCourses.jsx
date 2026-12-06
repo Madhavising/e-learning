@@ -4,6 +4,8 @@ import { Plus, Pencil, Trash2, Users, Power } from "lucide-react";
 import { baseUrl, authHeaders } from "../../api";
 import CourseFormModal from "../../components/admin/CourseFormModal";
 import CourseStudentsModal from "../../components/admin/CourseStudentsModal";
+import { toast } from "react-toastify";
+
 
 const AdminCourses = () => {
   const [courses, setCourses] = useState([]);
@@ -19,7 +21,9 @@ const AdminCourses = () => {
     setLoading(true);
     setError("");
     try {
-      const res = await fetch(`${baseUrl}/api/courses`, { headers: authHeaders() });
+      const res = await fetch(`${baseUrl}/api/courses`, {
+        headers: authHeaders(),
+      });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Failed to load courses");
       setCourses(json.data);
@@ -72,12 +76,7 @@ const AdminCourses = () => {
     }
   };
 
-  const deleteCourse = async (course) => {
-    const ok = window.confirm(
-      `Delete "${course.title}"? Its enrollments will also be removed. This cannot be undone.`
-    );
-    if (!ok) return;
-
+    const deleteCourse = async (course) => {
     try {
       const res = await fetch(`${baseUrl}/api/courses/${course._id}`, {
         method: "DELETE",
@@ -85,10 +84,10 @@ const AdminCourses = () => {
       });
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Could not delete course");
-      showNotice("Course deleted");
+      toast.success("Course deleted");
       loadCourses();
     } catch (err) {
-      setError(err.message);
+      toast.error(err.message);
     }
   };
 
@@ -97,10 +96,15 @@ const AdminCourses = () => {
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-bold">Manage Courses</h1>
-          <p className="text-gray-400">Create, edit, enable or remove courses</p>
+          <p className="text-gray-400">
+            Create, edit, enable or remove courses
+          </p>
         </div>
         <div className="flex gap-3">
-          <Link to="/admin" className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800">
+          <Link
+            to="/admin"
+            className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800"
+          >
             ← Dashboard
           </Link>
           <button
@@ -113,10 +117,14 @@ const AdminCourses = () => {
       </div>
 
       {notice && (
-        <div className="px-4 py-2 rounded-lg bg-green-900/40 text-green-300">{notice}</div>
+        <div className="px-4 py-2 rounded-lg bg-green-900/40 text-green-300">
+          {notice}
+        </div>
       )}
       {error && (
-        <div className="px-4 py-2 rounded-lg bg-red-900/40 text-red-300">{error}</div>
+        <div className="px-4 py-2 rounded-lg bg-red-900/40 text-red-300">
+          {error}
+        </div>
       )}
 
       <div className="bg-gray-950 border border-gray-800 rounded-2xl overflow-x-auto">
@@ -125,7 +133,10 @@ const AdminCourses = () => {
         ) : courses.length === 0 ? (
           <div className="text-center py-12">
             <p className="text-gray-400 mb-4">No courses yet.</p>
-            <button onClick={openCreate} className="text-green-400 hover:underline">
+            <button
+              onClick={openCreate}
+              className="text-green-400 hover:underline"
+            >
               Create your first course
             </button>
           </div>
@@ -146,9 +157,13 @@ const AdminCourses = () => {
                 <tr key={course._id} className="hover:bg-gray-900/50">
                   <td className="px-4 py-3">
                     <p className="font-medium">{course.title}</p>
-                    <p className="text-gray-500 text-xs">/courses/{course.slug}</p>
+                    <p className="text-gray-500 text-xs">
+                      /courses/{course.slug}
+                    </p>
                   </td>
-                  <td className="px-4 py-3">£{Number(course.price).toFixed(2)}</td>
+                  <td className="px-4 py-3">
+                    £{Number(course.price).toFixed(2)}
+                  </td>
                   <td className="px-4 py-3">{course.duration || "—"}</td>
                   <td className="px-4 py-3">
                     <button
@@ -180,12 +195,12 @@ const AdminCourses = () => {
                       >
                         <Pencil className="w-4 h-4" />
                       </button>
-           <Link
-  to={`/admin/courses/${course._id}/lessons`}
-  className="px-3 py-1 rounded-lg border border-gray-600 hover:bg-gray-800 text-sm"
->
-  Lessons
-</Link>
+                      <Link
+                        to={`/admin/courses/${course._id}/lessons`}
+                        className="px-3 py-1 rounded-lg border border-gray-600 hover:bg-gray-800 text-sm"
+                      >
+                        Lessons
+                      </Link>
                       <button
                         onClick={() => deleteCourse(course)}
                         className="p-2 rounded-lg hover:bg-red-900/40 text-red-400"
@@ -211,7 +226,10 @@ const AdminCourses = () => {
       )}
 
       {studentsFor && (
-        <CourseStudentsModal course={studentsFor} onClose={() => setStudentsFor(null)} />
+        <CourseStudentsModal
+          course={studentsFor}
+          onClose={() => setStudentsFor(null)}
+        />
       )}
     </div>
   );

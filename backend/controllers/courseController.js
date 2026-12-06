@@ -208,6 +208,7 @@ const getMyEnrollments = asyncHandler(async (req, res) => {
 });
 
 // GET /api/courses/:id/learn (student, enrolled): lessons with topics, PDFs and progress
+// GET /api/courses/:id/learn (student, enrolled): lessons, tests, progress
 const getCourseLearning = asyncHandler(async (req, res) => {
   if (!isValidId(req.params.id)) throw new AppError('Invalid course ID', 400);
 
@@ -219,13 +220,37 @@ const getCourseLearning = asyncHandler(async (req, res) => {
 
   const lessons = await buildLessons(course._id, 'full');
   const validIds = new Set(lessons.map((l) => String(l._id)));
+  const totalLessons = lessons.length;
 
-  // Only count completions for lessons that still exist
   const completedLessonIds = enrollment.completedLessons
     .map(String)
     .filter((id) => validIds.has(id));
 
-  const totalLessons = lessons.length;
+  // Course tests (admin-created)
+  const tests = await Test.find({ course: course._id, isActive: true })
+    .select('title description durationMinutes questions._id')
+    .sort({ createdAt: 1 })
+    .lean();
+
+  const attempts = await Attempt.find({
+    student: req.user._id,
+    test: { $in: tests.map((t) => t._id) },
+  }).select('test score totalQuestions percentage');
+  const attemptByTest = new Map(attempts.map((a) => [String(a.test), a]));
+
+  const testsOut = tests.map((t) => {
+    const a = attemptByTest.get(String(t._id));
+    return {
+      _id: t._id,
+      title: t.title,
+      description: t.description,
+      durationMinutes: t.durationMinutes,
+      questionCount: t.questions.length,
+      attempt: a
+        ? { _id: a._id, score: a.score, totalQuestions: a.totalQuestions, percentage: a.percentage }
+        : null,
+    };
+  });
 
   res.json({
     success: true,
@@ -245,6 +270,8 @@ const getCourseLearning = asyncHandler(async (req, res) => {
       progressPercent: totalLessons
         ? Math.round((completedLessonIds.length / totalLessons) * 100)
         : 0,
+      testsUnlocked: completedLessonIds.length >= totalLessons,
+      tests: testsOut,
     },
   });
 });

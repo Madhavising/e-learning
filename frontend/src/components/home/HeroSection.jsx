@@ -25,7 +25,7 @@ const features = [
   },
 ];
 
-const HeroSection = () => {
+const HeroSection = ({ handleSelectChange }) => {
   return (
    <section className="flex flex-col lg:flex-row items-center bg-gradient-to-br from-gray-900 to-black text-white py-12 px-4 sm:px-6 lg:px-12 xl:px-24 overflow-hidden">
   {/* Left Section */}
@@ -84,7 +84,9 @@ const HeroSection = () => {
 
     {/* CTA Buttons */}
     <div className="flex flex-col sm:flex-row gap-4 pt-4">
-      <button className="group flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg text-base font-semibold transition-all duration-300 transform hover:translate-x-1">
+      <button 
+      onClick={handleSelectChange}
+      className="group flex items-center justify-center gap-2 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg text-base font-semibold transition-all duration-300 transform hover:translate-x-1">
         Start Learning
         <FaArrowRight className="transition-transform group-hover:translate-x-1" />
       </button>

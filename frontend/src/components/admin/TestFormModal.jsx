@@ -7,12 +7,12 @@ const emptyQuestion = () => ({
   correctOptionIndex: 0,
 });
 
-const TestFormModal = ({ test, onClose, onSaved }) => {
+const TestFormModal = ({ test, defaultCourseId = "", onClose, onSaved }) => {
   const isEdit = Boolean(test);
 
   const [courses, setCourses] = useState([]);
   const [form, setForm] = useState({
-    course: test?.course?._id || "",
+        course: test?.course?._id || defaultCourseId,
     title: test?.title || "",
     description: test?.description || "",
     durationMinutes: test?.durationMinutes || 30,

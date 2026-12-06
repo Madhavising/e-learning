@@ -1,5 +1,5 @@
+
 import React, { useRef } from "react";
-import CoursesSection from "../components/courses/CoursesSection";
 import ThreeSteps from "../components/courses/ThreeSteps";
 import PopularLinks from "../components/courses/PopularLinks";
 import HiringTraining from "../components/courses/HiringTraining";
@@ -9,32 +9,27 @@ import CourseCatalog from "../components/courses/CourseCatalog";
 const Courses = () => {
   const scrollRef = useRef(null);
 
-  const handleSelectChange = (e) => {
-    // When an option is selected, scroll the div into view
-    if (scrollRef.current) {
-      scrollRef.current.scrollIntoView({ behavior: "smooth" });
-    }
+  const handleSelectChange = () => {
+    scrollRef.current?.scrollIntoView({
+      behavior: "smooth",
+      block: "start",
+    });
   };
+
   return (
     <div>
-      <div>
-        <CoursesHero handleSelectChange={handleSelectChange} />
+      <CoursesHero handleSelectChange={handleSelectChange} />
+
+      <div
+        ref={scrollRef}
+        className="scroll-mt-24 max-w-7xl mx-auto px-6 py-16"
+      >
+        <CourseCatalog showControls />
       </div>
-      <div>
-        <CourseCatalog scrollRef={scrollRef} />
-      </div>
-      {/* <div>
-        <CoursesSection scrollRef={scrollRef}/>
-      </div> */}
-      <div>
-        <ThreeSteps />
-      </div>
-      <div>
-        <PopularLinks />
-      </div>
-      <div>
-        <HiringTraining handleSelectChange={handleSelectChange} />
-      </div>
+
+      <ThreeSteps />
+      <PopularLinks />
+      <HiringTraining handleSelectChange={handleSelectChange} />
     </div>
   );
 };
