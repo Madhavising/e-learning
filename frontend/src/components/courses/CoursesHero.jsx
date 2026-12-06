@@ -61,7 +61,7 @@ const CoursesHero = ({ handleSelectChange }) => {
         mouseX.set(e.clientX);
         mouseY.set(e.clientY);
       }}
-      className="relative overflow-hidden bg-gray-950 text-white"
+      className="relative bg-gray-950 text-white py-12 px-4 sm:px-6 lg:px-12 xl:px-24 overflow-hidden"
     >
       {/* Spotlight */}
       <motion.div className="absolute inset-0" style={{ background }} />

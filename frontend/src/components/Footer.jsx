@@ -8,7 +8,7 @@ import {
 const Footer = () => {
   return (
     <footer className="bg-black text-white py-10 border-t border-gray-800 w-full">
-      <div className="container mx-auto px-6 md:px-12">
+      <div className="container max-w-7xl mx-auto ">
         <div className="grid grid-cols-1 md:grid-cols-5 gap-8 text-sm md:text-base">
           {/* About Section */}
           <div>

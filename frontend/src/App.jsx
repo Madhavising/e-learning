@@ -43,6 +43,7 @@ import TakeTest from "./pages/TakeTest";
 import TestReview from "./pages/TestReview";
 import AdminLessons from "./components/admin/AdminLessons";
 import CourseLearn from "./pages/CourseLearn";
+import AdminQuizDraft from "./pages/admin/AiQuizDraft";
 
 // Auth page layout
 const AuthPage = ({ children }) => (
@@ -191,6 +192,15 @@ function AppLayout() {
               </ProtectedRoute>
             }
           />
+
+          <Route
+            path="/admin/courses/:id/quiz-draft"
+            element={
+              <ProtectedRoute role="admin">
+                <AdminQuizDraft />
+              </ProtectedRoute>
+            }
+          />
         </Routes>
       </div>
 
@@ -214,16 +224,10 @@ function App() {
           <AppLayout />
         </Router>
 
-        <ToastContainer
-          position="top-right"
-          theme="dark"
-          autoClose={3000}
-        />
+        <ToastContainer position="top-right" theme="dark" autoClose={3000} />
       </div>
     </AuthProvider>
   );
 }
 
 export default App;
-
-

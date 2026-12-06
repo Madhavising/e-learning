@@ -36,8 +36,21 @@ const AdminLessons = () => {
   const [formOpen, setFormOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [preview, setPreview] = useState(null);
-
+  const [indexing, setIndexing] = useState(false);
   const dragIndex = useRef(null);
+
+    const indexForAi = async () => {
+    setIndexing(true);
+    try {
+      const json = await request(`/api/ai/courses/${courseId}/index`, { method: "POST" });
+      const chunks = json.data.reduce((n, r) => n + r.chunks, 0);
+      toast.success(`Indexed ${json.data.length} lessons (${chunks} sections) for the assistant`);
+    } catch (err) {
+      toast.error(err.message);
+    } finally {
+      setIndexing(false);
+    }
+  };
 
   const load = useCallback(async () => {
     try {
@@ -127,6 +140,19 @@ const AdminLessons = () => {
             className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-green-500 hover:bg-green-600 font-semibold"
           >
             <Plus size={18} /> Add lesson
+          </button>
+                    <Link
+            to={`/admin/courses/${courseId}/quiz-draft`}
+            className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800"
+          >
+            AI quiz draft
+          </Link>
+          <button
+            onClick={indexForAi}
+            disabled={indexing}
+            className="px-4 py-2 rounded-lg border border-gray-600 hover:bg-gray-800 disabled:opacity-60"
+          >
+            {indexing ? "Indexing..." : "Index for AI"}
           </button>
         </div>
       </div>

@@ -27,9 +27,11 @@ const features = [
 
 const HeroSection = ({ handleSelectChange }) => {
   return (
-   <section className="flex flex-col lg:flex-row items-center bg-gradient-to-br from-gray-900 to-black text-white py-12 px-4 sm:px-6 lg:px-12 xl:px-24 overflow-hidden">
+     <section className="relative bg-gradient-to-br from-gray-900 to-black text-white py-10 sm:py-12 px-4 sm:px-6 lg:px-16 xl:px-24 overflow-hidden">
+      <div className="relative max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 xl:gap-16 items-center">
+
   {/* Left Section */}
-  <div className="w-full lg:w-1/2 space-y-8 animate-fade-in">
+    <div className="w-full space-y-6 sm:space-y-8 animate-fade-in">
     {/* Trust Indicators */}
     <div className="flex items-center gap-4 p-3 rounded-lg backdrop-blur-sm w-fit">
       <div className="flex -space-x-3">
@@ -98,7 +100,7 @@ const HeroSection = ({ handleSelectChange }) => {
   </div>
 
   {/* Right Section */}
-  <div className="w-full lg:w-1/2 flex justify-center mt-8 lg:mt-0 lg:pl-12">
+ <div className="w-full flex justify-center mt-2 lg:mt-0">
     <div className="grid grid-cols-2 gap-4 w-full max-w-lg">
       {/* Left Side - Two Stacked Images */}
       <div className="flex flex-col gap-4">
@@ -122,6 +124,7 @@ const HeroSection = ({ handleSelectChange }) => {
         />
       </div>
     </div>
+  </div>
   </div>
 </section>
 

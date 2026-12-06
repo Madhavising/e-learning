@@ -44,8 +44,8 @@ const ImageSlider = () => {
   }, []);
 
   return (
-    <section className="w-full py-16 bg-gray-100 flex flex-col md:flex-row items-center justify-between px-6 md:px-28">
-      <div className="w-full md:w-1/3 flex flex-col text-center md:text-start">
+    <section className="w-full py-10 bg-gray-100 flex flex-col md:flex-row items-center justify-between px-6 md:px-28">
+      <div className="w-full md:w-1/3 flex flex-col text-center md:text-start ">
         <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold mb-4 text-black leading-tight uppercase">
           <span className="text-green-500">Success</span> <br /> Story
         </h2>

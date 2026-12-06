@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import { FaStar, FaArrowLeft, FaArrowRight } from "react-icons/fa";
 
@@ -43,66 +44,76 @@ const Testimonial = () => {
   };
 
   return (
- <div className="bg-gray-100 py-10 px-6 sm:px-10 md:px-16 lg:px-24 
-  text-center flex flex-col items-center justify-center 
-  space-y-4 sm:space-y-6 w-full min-h-[420px]">
+    <div
+      className="bg-gray-100 py-10 px-6 sm:px-10 md:px-16 lg:px-24
+      text-center flex flex-col items-center justify-center
+      space-y-4 sm:space-y-6 w-full min-h-[420px]"
+    >
+      {/* Testimonial Text */}
+      <p className="text-base sm:text-lg md:text-xl lg:text-2xl
+        text-gray-700 max-w-3xl leading-relaxed">
+        {testimonials[currentIndex].text}
 
-  {/* Testimonial Text */}
-  <p className="text-base sm:text-lg md:text-xl lg:text-2xl 
-    text-gray-700 max-w-3xl leading-relaxed">
-    {testimonials[currentIndex].text}
-    <span className="bg-yellow-300 px-1 font-semibold">
-      {testimonials[currentIndex].highlight}
-    </span>
-    {testimonials[currentIndex].text2}
-    {testimonials[currentIndex].highlight2 && (
-      <span className="bg-yellow-300 px-1 font-semibold ml-1">
-        {testimonials[currentIndex].highlight2}
-      </span>
-    )}
-  </p>
+        <span className="bg-yellow-300 px-1 font-semibold">
+          {testimonials[currentIndex].highlight}
+        </span>
 
-  {/* Review */}
-  {testimonials[currentIndex].review && (
-    <p className="text-gray-600 max-w-xl text-sm sm:text-base leading-relaxed">
-      {testimonials[currentIndex].review}
-    </p>
-  )}
+        {testimonials[currentIndex].text2}
 
-  {/* Rating */}
-  <p className="text-gray-700 flex items-center space-x-2 text-sm">
-    <span>4.9</span>
-    <div className="flex items-center text-yellow-500">
-      {[...Array(5)].map((_, index) => (
-        <FaStar key={index} />
-      ))}
+        {testimonials[currentIndex].highlight2 && (
+          <span className="bg-yellow-300 px-1 font-semibold ml-1">
+            {testimonials[currentIndex].highlight2}
+          </span>
+        )}
+      </p>
+
+      {/* Review */}
+      {testimonials[currentIndex].review && (
+        <p className="text-gray-600 max-w-xl text-sm sm:text-base leading-relaxed">
+          {testimonials[currentIndex].review}
+        </p>
+      )}
+
+      {/* Rating - Fixed */}
+      <div className="text-gray-700 flex items-center justify-center space-x-2 text-sm">
+        <span>4.9</span>
+
+        <div className="flex items-center text-yellow-500">
+          {[...Array(5)].map((_, index) => (
+            <FaStar key={index} />
+          ))}
+        </div>
+
+        <span className="hidden sm:inline">8,500+ reviews</span>
+      </div>
+
+      {/* Navigation */}
+      <div className="flex space-x-4 mt-2">
+        <button
+          onClick={prevTestimonial}
+          className="p-3 rounded-full bg-white shadow hover:bg-gray-200"
+          aria-label="Previous testimonial"
+        >
+          <FaArrowLeft className="text-gray-600" />
+        </button>
+
+        <button
+          onClick={nextTestimonial}
+          className="p-3 rounded-full bg-white shadow hover:bg-gray-200"
+          aria-label="Next testimonial"
+        >
+          <FaArrowRight className="text-gray-600" />
+        </button>
+      </div>
+
+      {/* CTA */}
+      <button
+        className="mt-4 px-6 py-2.5 bg-green-600 text-white
+        rounded-full shadow hover:bg-green-700 text-sm sm:text-base"
+      >
+        Start Coding
+      </button>
     </div>
-    <span className="hidden sm:inline">8,500+ reviews</span>
-  </p>
-
-  {/* Navigation */}
-  <div className="flex space-x-4 mt-2">
-    <button
-      onClick={prevTestimonial}
-      className="p-3 rounded-full bg-white shadow hover:bg-gray-200"
-    >
-      <FaArrowLeft className="text-gray-600" />
-    </button>
-    <button
-      onClick={nextTestimonial}
-      className="p-3 rounded-full bg-white shadow hover:bg-gray-200"
-    >
-      <FaArrowRight className="text-gray-600" />
-    </button>
-  </div>
-
-  {/* CTA */}
-  <button className="mt-4 px-6 py-2.5 bg-green-600 text-white 
-    rounded-full shadow hover:bg-green-700 text-sm sm:text-base">
-    Start Coding
-  </button>
-</div>
-
   );
 };
 

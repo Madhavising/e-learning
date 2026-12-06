@@ -15,9 +15,17 @@ import {
   Lock,
 } from "lucide-react";
 import { baseUrl, authHeaders } from "../api";
+import CourseAssistant from "../components/ai/CourseAssistant";
 
 // Collapsible section used for topics and the PDF
-const Accordion = ({ title, subtitle, icon: Icon, open, onToggle, children }) => (
+const Accordion = ({
+  title,
+  subtitle,
+  icon: Icon,
+  open,
+  onToggle,
+  children,
+}) => (
   <div className="rounded-xl border border-gray-800 bg-gray-900/40 overflow-hidden">
     <button
       onClick={onToggle}
@@ -27,19 +35,25 @@ const Accordion = ({ title, subtitle, icon: Icon, open, onToggle, children }) =>
       {Icon && <Icon size={18} className="text-green-400 shrink-0" />}
       <div className="flex-1 min-w-0">
         <p className="font-semibold truncate">{title}</p>
-        {subtitle && <p className="text-xs text-gray-500 truncate">{subtitle}</p>}
+        {subtitle && (
+          <p className="text-xs text-gray-500 truncate">{subtitle}</p>
+        )}
       </div>
       <ChevronDown
         size={18}
         className={`text-gray-400 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
       />
     </button>
-    {open && <div className="px-5 pb-5 pt-1 border-t border-gray-800">{children}</div>}
+    {open && (
+      <div className="px-5 pb-5 pt-1 border-t border-gray-800">{children}</div>
+    )}
   </div>
 );
 
 const SectionLabel = ({ children }) => (
-  <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">{children}</h3>
+  <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+    {children}
+  </h3>
 );
 
 const CourseLearn = () => {
@@ -57,12 +71,17 @@ const CourseLearn = () => {
   useEffect(() => {
     const load = async () => {
       try {
-        const res = await fetch(`${baseUrl}/api/courses/${id}/learn`, { headers: authHeaders() });
+        const res = await fetch(`${baseUrl}/api/courses/${id}/learn`, {
+          headers: authHeaders(),
+        });
         const json = await res.json();
-        if (!res.ok) throw new Error(json.message || "Could not open this course");
+        if (!res.ok)
+          throw new Error(json.message || "Could not open this course");
 
         const done = new Set(json.data.completedLessonIds);
-        const start = json.data.lessons.find((l) => !done.has(l._id)) || json.data.lessons[0];
+        const start =
+          json.data.lessons.find((l) => !done.has(l._id)) ||
+          json.data.lessons[0];
 
         setData(json.data);
         setCompleted(done);
@@ -78,7 +97,10 @@ const CourseLearn = () => {
 
   const lessons = useMemo(() => data?.lessons || [], [data]);
   const total = lessons.length;
-  const currentIndex = Math.max(0, lessons.findIndex((l) => l._id === currentId));
+  const currentIndex = Math.max(
+    0,
+    lessons.findIndex((l) => l._id === currentId),
+  );
   const current = lessons[currentIndex];
 
   // When the lesson changes: open its first topic, close the PDF
@@ -107,10 +129,13 @@ const CourseLearn = () => {
 
     setSaving(true);
     try {
-      const res = await fetch(`${baseUrl}/api/lessons/${current._id}/complete`, {
-        method: wasDone ? "DELETE" : "POST",
-        headers: authHeaders(),
-      });
+      const res = await fetch(
+        `${baseUrl}/api/lessons/${current._id}/complete`,
+        {
+          method: wasDone ? "DELETE" : "POST",
+          headers: authHeaders(),
+        },
+      );
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || "Could not update progress");
 
@@ -121,7 +146,9 @@ const CourseLearn = () => {
       if (wasDone) {
         toast.info("Marked as not completed");
       } else if (total > 0 && newDone === total) {
-        toast.success("🎉 All lessons complete. Course tests are now unlocked!");
+        toast.success(
+          "🎉 All lessons complete. Course tests are now unlocked!",
+        );
       } else {
         toast.success("Lesson completed");
       }
@@ -149,7 +176,10 @@ const CourseLearn = () => {
     return (
       <div className="max-w-xl mx-auto mt-20 px-6 py-8 rounded-2xl bg-gray-950 border border-gray-800 text-center space-y-4">
         <p className="text-red-300">{error || "Course not found"}</p>
-        <Link to="/dashboard/courses" className="text-green-400 hover:underline">
+        <Link
+          to="/dashboard/courses"
+          className="text-green-400 hover:underline"
+        >
           Back to My Courses
         </Link>
       </div>
@@ -167,9 +197,13 @@ const CourseLearn = () => {
                 My Courses
               </Link>
               <span>/</span>
-              <span className="text-gray-300 truncate">{data.course.title}</span>
+              <span className="text-gray-300 truncate">
+                {data.course.title}
+              </span>
             </nav>
-            <h1 className="text-2xl md:text-3xl font-bold mt-2">{data.course.title}</h1>
+            <h1 className="text-2xl md:text-3xl font-bold mt-2">
+              {data.course.title}
+            </h1>
           </div>
 
           <div className="w-full md:w-80">
@@ -217,7 +251,10 @@ const CourseLearn = () => {
                       }`}
                     >
                       {isLessonDone ? (
-                        <CheckCircle2 size={18} className="text-green-400 shrink-0" />
+                        <CheckCircle2
+                          size={18}
+                          className="text-green-400 shrink-0"
+                        />
                       ) : (
                         <Circle size={18} className="text-gray-600 shrink-0" />
                       )}
@@ -237,13 +274,16 @@ const CourseLearn = () => {
                   <>
                     <ClipboardCheck size={16} className="text-green-400" />
                     <span className="text-gray-300">
-                      {data.tests.length} {data.tests.length === 1 ? "test" : "tests"} unlocked
+                      {data.tests.length}{" "}
+                      {data.tests.length === 1 ? "test" : "tests"} unlocked
                     </span>
                   </>
                 ) : (
                   <>
                     <Lock size={16} className="text-gray-500" />
-                    <span className="text-gray-500">Locked · {remaining} lesson(s) left</span>
+                    <span className="text-gray-500">
+                      Locked · {remaining} lesson(s) left
+                    </span>
                   </>
                 )}
               </div>
@@ -273,7 +313,9 @@ const CourseLearn = () => {
                 <SectionLabel>Topics</SectionLabel>
 
                 {current.topics.length === 0 ? (
-                  <p className="text-gray-500 text-sm">No topics for this lesson.</p>
+                  <p className="text-gray-500 text-sm">
+                    No topics for this lesson.
+                  </p>
                 ) : (
                   current.topics.map((t, ti) => (
                     <Accordion
@@ -283,7 +325,9 @@ const CourseLearn = () => {
                       onToggle={() => toggleTopic(t._id)}
                     >
                       {t.description ? (
-                        <p className="text-gray-300 leading-relaxed whitespace-pre-line">{t.description}</p>
+                        <p className="text-gray-300 leading-relaxed whitespace-pre-line">
+                          {t.description}
+                        </p>
                       ) : (
                         <p className="text-gray-500 text-sm">No description.</p>
                       )}
@@ -328,7 +372,9 @@ const CourseLearn = () => {
                     />
                   </Accordion>
                 ) : (
-                  <p className="text-gray-500 text-sm">No PDF for this lesson.</p>
+                  <p className="text-gray-500 text-sm">
+                    No PDF for this lesson.
+                  </p>
                 )}
               </div>
 
@@ -375,10 +421,16 @@ const CourseLearn = () => {
               <div className="flex items-start gap-3">
                 <div
                   className={`p-2.5 rounded-xl ${
-                    testsUnlocked ? "bg-green-500/15 text-green-400" : "bg-gray-800 text-gray-500"
+                    testsUnlocked
+                      ? "bg-green-500/15 text-green-400"
+                      : "bg-gray-800 text-gray-500"
                   }`}
                 >
-                  {testsUnlocked ? <ClipboardCheck size={20} /> : <Lock size={20} />}
+                  {testsUnlocked ? (
+                    <ClipboardCheck size={20} />
+                  ) : (
+                    <Lock size={20} />
+                  )}
                 </div>
                 <div>
                   <h2 className="text-xl font-bold">Course tests</h2>
@@ -391,7 +443,9 @@ const CourseLearn = () => {
               </div>
 
               {data.tests.length === 0 ? (
-                <p className="text-gray-500 text-sm">No tests have been added for this course yet.</p>
+                <p className="text-gray-500 text-sm">
+                  No tests have been added for this course yet.
+                </p>
               ) : (
                 <ul className="space-y-3">
                   {data.tests.map((t) => (
@@ -402,7 +456,9 @@ const CourseLearn = () => {
                       <div className="min-w-0">
                         <p className="font-semibold">{t.title}</p>
                         <p className="text-xs text-gray-500 mt-1">
-                          {t.questionCount} {t.questionCount === 1 ? "question" : "questions"} · {t.durationMinutes} min
+                          {t.questionCount}{" "}
+                          {t.questionCount === 1 ? "question" : "questions"} ·{" "}
+                          {t.durationMinutes} min
                         </p>
                       </div>
 
@@ -413,7 +469,8 @@ const CourseLearn = () => {
                       ) : t.attempt ? (
                         <div className="flex items-center gap-4">
                           <span className="font-semibold text-green-400">
-                            {t.attempt.score}/{t.attempt.totalQuestions} ({t.attempt.percentage}%)
+                            {t.attempt.score}/{t.attempt.totalQuestions} (
+                            {t.attempt.percentage}%)
                           </span>
                           <Link
                             to={`/dashboard/tests/review/${t.attempt._id}`}
@@ -435,6 +492,8 @@ const CourseLearn = () => {
                 </ul>
               )}
             </section>
+
+            <CourseAssistant courseId={id} />
           </main>
         </div>
       )}

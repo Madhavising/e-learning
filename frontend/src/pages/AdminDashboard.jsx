@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { Users, BookOpen, ClipboardList, CheckCircle } from "lucide-react";
-import { baseUrl } from "../api";
+import { authHeaders, baseUrl } from "../api";
 
 const StatCard = ({ icon: Icon, label, value }) => (
   <div className="bg-gray-950 border border-gray-800 rounded-2xl p-5 flex items-center gap-4">
@@ -24,7 +24,7 @@ const AdminDashboard = () => {
     const load = async () => {
       try {
         const res = await fetch(`${baseUrl}/api/dashboard/admin`, {
-          headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+          headers: authHeaders(),
         });
         const json = await res.json();
         if (!res.ok) throw new Error(json.message || "Failed to load dashboard");

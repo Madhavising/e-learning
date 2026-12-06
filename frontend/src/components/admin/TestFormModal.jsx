@@ -8,7 +8,7 @@ const emptyQuestion = () => ({
 });
 
 const TestFormModal = ({ test, defaultCourseId = "", onClose, onSaved }) => {
-  const isEdit = Boolean(test);
+   const isEdit = Boolean(test?._id);
 
   const [courses, setCourses] = useState([]);
   const [form, setForm] = useState({

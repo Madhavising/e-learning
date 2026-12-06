@@ -1,7 +1,10 @@
-// export const baseUrl = "http://localhost:5000";
-
 export const baseUrl = "http://localhost:5000";
 
-export const authHeaders = () => ({
-  Authorization: `Bearer ${localStorage.getItem("token")}`,
-});
+let accessToken = null;
+
+export const setAccessToken = (token) => {
+  accessToken = token;
+};
+
+export const authHeaders = () =>
+  accessToken ? { Authorization: `Bearer ${accessToken}` } : {};
